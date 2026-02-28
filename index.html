@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEASE — Certified Estate & Account Status Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sage: #7A8B6F;
+  --sage-light: #97A88C;
+  --sage-dark: #5C6B52;
+  --gold: #B5A574;
+  --gold-light: #D4C89E;
+  --gold-dark: #8C7D52;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EBE1;
+  --warm-white: #FFFDF9;
+  --charcoal: #3D3D3D;
+  --charcoal-light: #5A5A5A;
+  --text: #4A4A4A;
+  --text-light: #7A7A7A;
+  --soft-shadow: 0 2px 40px rgba(90, 80, 60, 0.08);
+  --card-shadow: 0 4px 60px rgba(90, 80, 60, 0.1);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--warm-white);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===================== NAV ===================== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 1.2rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.4s ease;
+  background: transparent;
+}
+nav.scrolled {
+  background: rgba(250, 247, 242, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+  padding: 0.8rem 3rem;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 0.8rem;
+  text-decoration: none;
+}
+.nav-logo img { height: 42px; }
+.nav-logo span {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 600; color: var(--charcoal);
+  letter-spacing: 3px;
+}
+.nav-links { display: flex; gap: 2.2rem; align-items: center; }
+.nav-links a {
+  font-size: 0.88rem; font-weight: 500; color: var(--text);
+  text-decoration: none; letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--sage-dark); }
+.nav-cta {
+  background: var(--sage) !important; color: white !important;
+  padding: 0.65rem 1.8rem !important; border-radius: 50px;
+  font-weight: 600 !important; transition: all 0.3s !important;
+}
+.nav-cta:hover { background: var(--sage-dark) !important; transform: translateY(-1px); }
+
+/* ===================== HERO ===================== */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 6rem;
+  position: relative;
+  background: linear-gradient(175deg, var(--warm-white) 0%, var(--cream) 40%, var(--cream-dark) 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(122,139,111,0.06) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(181,165,116,0.06) 0%, transparent 50%);
+  animation: floatBg 20s ease-in-out infinite;
+}
+@keyframes floatBg {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(20px, -20px) rotate(1deg); }
+  66% { transform: translate(-15px, 15px) rotate(-1deg); }
+}
+.hero-content { position: relative; z-index: 2; max-width: 860px; }
+.hero-logo-mark {
+  width: 120px; height: auto; margin-bottom: 2.5rem;
+  animation: fadeInUp 1s ease-out;
+  filter: drop-shadow(0 4px 20px rgba(90,80,60,0.12));
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 300; color: var(--charcoal);
+  line-height: 1.2; margin-bottom: 0.6rem;
+  animation: fadeInUp 1s ease-out 0.15s both;
+}
+.hero h1 em {
+  font-style: italic; font-weight: 500;
+  color: var(--sage-dark);
+}
+.hero-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  color: var(--text-light); font-weight: 400;
+  max-width: 640px; margin: 1.5rem auto 2.5rem;
+  line-height: 1.7;
+  animation: fadeInUp 1s ease-out 0.3s both;
+}
+.hero-buttons {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeInUp 1s ease-out 0.45s both;
+}
+.btn-primary {
+  background: var(--sage); color: white;
+  padding: 1rem 2.6rem; border-radius: 50px;
+  font-size: 0.95rem; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.35s ease; letter-spacing: 0.5px;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(122,139,111,0.3); }
+.btn-secondary {
+  background: transparent; color: var(--charcoal);
+  padding: 1rem 2.6rem; border-radius: 50px;
+  font-size: 0.95rem; font-weight: 600;
+  text-decoration: none; border: 2px solid var(--gold);
+  transition: all 0.35s ease; letter-spacing: 0.5px;
+}
+.btn-secondary:hover { background: var(--gold); color: white; transform: translateY(-2px); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================== SECTION UTILITIES ===================== */
+section { padding: 7rem 2rem; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--sage);
+  margin-bottom: 1rem; display: block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400; color: var(--charcoal);
+  line-height: 1.25; margin-bottom: 1.2rem;
+}
+.section-subtitle {
+  font-size: 1.05rem; color: var(--text-light);
+  max-width: 620px; line-height: 1.8;
+}
+.section-subtitle.centered { margin: 0 auto; text-align: center; }
+.text-center { text-align: center; }
+
+/* ===================== STATS / PAIN POINTS ===================== */
+.stats-section {
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+}
+.stats-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(122,139,111,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 50%, rgba(181,165,116,0.1) 0%, transparent 60%);
+}
+.stats-section .container { position: relative; z-index: 2; }
+.stats-section .section-label { color: var(--gold-light); }
+.stats-section .section-title { color: white; }
+.stats-section .section-subtitle { color: rgba(255,255,255,0.65); }
+.stats-intro {
+  font-family: var(--font-display);
+  font-size: 1.3rem; color: rgba(255,255,255,0.8);
+  max-width: 700px; margin: 0 auto 3.5rem;
+  text-align: center; line-height: 1.8; font-weight: 300;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2rem; margin-bottom: 3.5rem;
+}
+.stat-card {
+  text-align: center; padding: 2.5rem 1.5rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  transition: all 0.4s ease;
+}
+.stat-card:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-4px);
+  border-color: rgba(181,165,116,0.3);
+}
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 3.2rem; font-weight: 600;
+  color: var(--gold-light);
+  line-height: 1; margin-bottom: 0.8rem;
+}
+.stat-label {
+  font-size: 0.9rem; color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+}
+.pain-quote {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-style: italic;
+  color: rgba(255,255,255,0.75);
+  max-width: 700px; margin: 0 auto;
+  line-height: 1.6; font-weight: 300;
+  position: relative; padding: 2rem 0;
+}
+.pain-quote::before {
+  content: '\201C';
+  font-size: 6rem; position: absolute;
+  top: -1rem; left: 50%; transform: translateX(-50%);
+  color: rgba(181,165,116,0.25);
+  font-family: var(--font-display);
+}
+
+/* ===================== HOW IT WORKS ===================== */
+.how-section { background: var(--cream); }
+.steps-container {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin-top: 4rem; position: relative;
+}
+.steps-container::before {
+  content: '';
+  position: absolute; top: 48px; left: 12.5%; right: 12.5%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-light), var(--sage-light), var(--gold-light));
+  z-index: 0;
+}
+.step {
+  text-align: center; padding: 0 1.5rem;
+  position: relative; z-index: 1;
+}
+.step-number {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid var(--sage-light);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 600;
+  color: var(--sage-dark);
+  box-shadow: 0 4px 25px rgba(90,80,60,0.1);
+  transition: all 0.4s ease;
+}
+.step:hover .step-number {
+  background: var(--sage);
+  color: white;
+  border-color: var(--sage);
+  transform: scale(1.08);
+}
+.step-icon { font-size: 2rem; margin-bottom: 0.3rem; }
+.step h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem; font-weight: 600;
+  color: var(--charcoal); margin-bottom: 0.75rem;
+}
+.step p {
+  font-size: 0.9rem; color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ===================== PRODUCT SECTIONS ===================== */
+.product-section { position: relative; }
+.product-section.alt { background: var(--cream); }
+
+.product-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.product-layout.reversed .product-text { order: 2; }
+.product-layout.reversed .product-visual { order: 1; }
+
+.product-text .section-label { margin-bottom: 0.8rem; }
+.product-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 400; color: var(--charcoal);
+  line-height: 1.25; margin-bottom: 1.2rem;
+}
+.product-text h2 em { font-weight: 500; color: var(--sage-dark); font-style: italic; }
+.product-text p {
+  font-size: 1rem; color: var(--text-light);
+  line-height: 1.8; margin-bottom: 1.5rem;
+}
+.product-features {
+  list-style: none; margin: 1.5rem 0 2rem;
+}
+.product-features li {
+  padding: 0.6rem 0; font-size: 0.95rem;
+  color: var(--text);
+  display: flex; align-items: flex-start; gap: 0.75rem;
+}
+.product-features li::before {
+  content: '';
+  width: 8px; height: 8px; min-width: 8px;
+  background: var(--sage);
+  border-radius: 50%;
+  margin-top: 0.5rem;
+}
+
+.product-visual {
+  position: relative;
+}
+.visual-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0,0,0,0.04);
+  position: relative;
+  overflow: hidden;
+}
+.visual-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--sage), var(--gold));
+}
+.visual-card-dark {
+  background: var(--charcoal);
+  color: white;
+}
+.visual-card-dark::before {
+  background: linear-gradient(90deg, var(--gold-light), var(--sage-light));
+}
+
+/* Dashboard mockup */
+.dashboard-mock { padding: 0; }
+.dash-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.dash-header h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem; font-weight: 600; color: var(--charcoal);
+}
+.dash-status {
+  font-size: 0.75rem; padding: 0.3rem 0.8rem;
+  background: #E8F5E9; color: #2E7D32;
+  border-radius: 20px; font-weight: 600;
+}
+.dash-body { padding: 1.5rem 2rem; }
+.dash-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.dash-row:last-child { border-bottom: none; }
+.dash-row-left { display: flex; align-items: center; gap: 0.75rem; }
+.dash-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.dash-icon.bank { background: #E3F2FD; }
+.dash-icon.ins { background: #FFF3E0; }
+.dash-icon.gov { background: #F3E5F5; }
+.dash-icon.sub { background: #E8F5E9; }
+.dash-icon.mort { background: #FFEBEE; }
+.dash-row-name { font-size: 0.88rem; font-weight: 500; color: var(--charcoal); }
+.dash-row-type { font-size: 0.75rem; color: var(--text-light); }
+.dash-badge {
+  font-size: 0.72rem; padding: 0.25rem 0.65rem;
+  border-radius: 20px; font-weight: 600;
+}
+.badge-notified { background: #E3F2FD; color: #1565C0; }
+.badge-hold { background: #FFF8E1; color: #F57F17; }
+.badge-closed { background: #E8F5E9; color: #2E7D32; }
+.badge-processing { background: #F3E5F5; color: #7B1FA2; }
+
+/* Monitoring mockup */
+.monitor-card { padding: 2rem; }
+.monitor-header {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+.monitor-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #4CAF50;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(76,175,80,0.4); }
+  50% { opacity: 0.8; box-shadow: 0 0 0 8px rgba(76,175,80,0); }
+}
+.monitor-header span {
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--gold-light); letter-spacing: 1px; text-transform: uppercase;
+}
+.monitor-entry {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 0.8rem;
+}
+.monitor-entry-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.5rem;
+}
+.monitor-name { font-size: 0.9rem; font-weight: 600; color: white; }
+.monitor-flag {
+  font-size: 0.7rem; padding: 0.2rem 0.6rem;
+  border-radius: 20px; font-weight: 700;
+}
+.flag-verified { background: rgba(76,175,80,0.2); color: #81C784; }
+.flag-error { background: rgba(244,67,54,0.2); color: #EF9A9A; }
+.flag-reversed { background: rgba(255,193,7,0.2); color: #FFD54F; }
+.monitor-detail { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+
+/* ===================== PARTNER SECTIONS ===================== */
+.partner-section { background: var(--warm-white); }
+.partner-section.alt-bg { background: var(--cream); }
+
+.partner-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; margin-top: 3rem;
+}
+.partner-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2.2rem;
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: all 0.4s ease;
+  box-shadow: var(--soft-shadow);
+}
+.partner-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--card-shadow);
+  border-color: var(--sage-light);
+}
+.partner-card-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; margin-bottom: 1.3rem;
+}
+.partner-card-icon.sage-bg { background: rgba(122,139,111,0.12); }
+.partner-card-icon.gold-bg { background: rgba(181,165,116,0.15); }
+.partner-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 600;
+  color: var(--charcoal); margin-bottom: 0.7rem;
+}
+.partner-card p {
+  font-size: 0.9rem; color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ===================== PRICING ===================== */
+.pricing-section { background: var(--cream); }
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; margin-top: 3.5rem;
+}
+.price-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: var(--soft-shadow);
+  position: relative; overflow: hidden;
+  transition: all 0.4s ease;
+}
+.price-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow); }
+.price-card.featured {
+  border-color: var(--sage);
+  box-shadow: var(--card-shadow);
+}
+.price-card.featured::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--sage), var(--gold));
+}
+.price-badge {
+  display: inline-block;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--sage); background: rgba(122,139,111,0.1);
+  padding: 0.3rem 0.8rem; border-radius: 20px;
+  margin-bottom: 1rem;
+}
+.price-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem; font-weight: 600;
+  color: var(--charcoal); margin-bottom: 0.5rem;
+}
+.price-desc {
+  font-size: 0.88rem; color: var(--text-light);
+  margin-bottom: 1.5rem; line-height: 1.6;
+}
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 2.6rem; font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 0.3rem;
+}
+.price-amount span { font-size: 1rem; font-weight: 400; color: var(--text-light); }
+.price-period { font-size: 0.82rem; color: var(--text-light); margin-bottom: 1.8rem; }
+.price-features { list-style: none; margin-bottom: 2rem; }
+.price-features li {
+  padding: 0.45rem 0;
+  font-size: 0.88rem; color: var(--text);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.price-features li::before {
+  content: '✓';
+  color: var(--sage); font-weight: 700; font-size: 0.85rem;
+}
+.price-btn {
+  display: block; width: 100%; text-align: center;
+  padding: 0.9rem; border-radius: 50px;
+  font-size: 0.9rem; font-weight: 600;
+  text-decoration: none; transition: all 0.3s ease;
+  cursor: pointer; border: none;
+}
+.price-btn-primary {
+  background: var(--sage); color: white;
+}
+.price-btn-primary:hover { background: var(--sage-dark); }
+.price-btn-outline {
+  background: transparent; color: var(--charcoal);
+  border: 2px solid var(--gold);
+}
+.price-btn-outline:hover { background: var(--gold); color: white; }
+
+/* ===================== CTA BANNER ===================== */
+.cta-banner {
+  background: var(--charcoal);
+  text-align: center;
+  padding: 6rem 2rem;
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(122,139,111,0.12) 0%, transparent 70%);
+}
+.cta-banner .container { position: relative; z-index: 2; }
+.cta-banner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300; color: white;
+  margin-bottom: 1rem; line-height: 1.3;
+}
+.cta-banner p {
+  font-size: 1.05rem; color: rgba(255,255,255,0.6);
+  max-width: 550px; margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.cta-banner .btn-primary { background: var(--gold); }
+.cta-banner .btn-primary:hover { background: var(--gold-dark); }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: #2A2A2A;
+  padding: 4rem 2rem 2rem;
+  color: rgba(255,255,255,0.4);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 3rem;
+}
+.footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-top: 1rem; max-width: 300px; }
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 1rem;
+}
+.footer-col a {
+  display: block; font-size: 0.85rem;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none; padding: 0.3rem 0;
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--gold-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.5rem;
+  display: flex; justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+/* ===================== SCROLL ANIMATIONS ===================== */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1; transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.35s; }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .product-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .product-layout.reversed .product-text { order: 1; }
+  .product-layout.reversed .product-visual { order: 2; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-container { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+  .steps-container::before { display: none; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4.5rem 1.2rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .steps-container { grid-template-columns: 1fr; }
+  .partner-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="/mnt/user-data/uploads/7D744868-2368-4298-9244-71D071677697.png" alt="CEASE Logo">
+    <span>CEASE</span>
+  </a>
+  <div class="nav-links">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#sweep">CEASE Sweep</a>
+    <a href="#institutions">Institutions</a>
+    <a href="#reversal">False Death Reversal</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact" class="nav-cta">Request a Demo</a>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <img src="/mnt/user-data/uploads/7D744868-2368-4298-9244-71D071677697.png" alt="CEASE" class="hero-logo-mark">
+    <h1>Losing someone is hard enough.<br><em>We handle the rest.</em></h1>
+    <p class="hero-sub">CEASE is the first automated estate notification engine that instantly secures accounts, cancels subscriptions, and notifies every institution — so families never have to.</p>
+    <div class="hero-buttons">
+      <a href="#sweep" class="btn-primary">Start a CEASE Sweep →</a>
+      <a href="#institutions" class="btn-secondary">For Institutions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STATS / PAIN POINTS ==================== -->
+<section class="stats-section" id="stats">
+  <div class="container text-center">
+    <span class="section-label reveal">The Problem</span>
+    <h2 class="section-title reveal" style="color:white;">Death notification is broken.<br>Families and institutions both pay the price.</h2>
+    <p class="stats-intro reveal">When someone passes, their accounts stay open, benefits keep paying out, and identities remain vulnerable — while grieving families are left to make dozens of phone calls, mail death certificates, and navigate endless bureaucracy.</p>
+    <div class="stats-grid">
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-number">$100B+</div>
+        <div class="stat-label">Lost annually to improper government benefit payments linked to death notification delays</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-number">70+</div>
+        <div class="stat-label">Average number of accounts, subscriptions, and services tied to a single individual</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-number">570 hrs</div>
+        <div class="stat-label">Estimated time families spend on post-death administrative tasks and notifications</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-4">
+        <div class="stat-number">12,000+</div>
+        <div class="stat-label">Living Americans wrongly flagged as deceased in the SSA Death Master File each year</div>
+      </div>
+    </div>
+    <div class="pain-quote reveal">
+      No family should have to fight bureaucracy while fighting grief.
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOW IT WORKS ==================== -->
+<section class="how-section" id="how-it-works">
+  <div class="container text-center">
+    <span class="section-label reveal">How It Works</span>
+    <h2 class="section-title reveal">Four steps. Every account handled.</h2>
+    <p class="section-subtitle centered reveal">From verified death event to full account cessation — CEASE automates the entire process so families don't have to.</p>
+    <div class="steps-container">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-number">
+          <span class="step-icon">🔐</span>
+        </div>
+        <h3>Verified Death Event</h3>
+        <p>A death is confirmed through CEASE's verification engine via an authorized source — funeral home, hospital, hospice, or government registry — with layered cryptographic authentication.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-number">
+          <span class="step-icon">🔍</span>
+        </div>
+        <h3>Account Discovery</h3>
+        <p>Our AI agents resolve the deceased individual's identity and compile a comprehensive map of every linked account, subscription, benefit, policy, and service.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-number">
+          <span class="step-icon">📡</span>
+        </div>
+        <h3>Instant Notification</h3>
+        <p>Certified notifications are sent simultaneously to all identified institutions — triggering account cessation, protective holds, and policy activations without delay.</p>
+      </div>
+      <div class="step reveal reveal-delay-4">
+        <div class="step-number">
+          <span class="step-icon">📊</span>
+        </div>
+        <h3>Estate Dashboard</h3>
+        <p>Families and executors get a live dashboard showing every notification, every response, every account status, and every action still required — full transparency, zero guesswork.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CEASE SWEEP ==================== -->
+<section class="product-section" id="sweep">
+  <div class="container">
+    <div class="product-layout">
+      <div class="product-text reveal">
+        <span class="section-label">For Families</span>
+        <h2>The CEASE Sweep&#8482;<br><em>One step. Every account. Done.</em></h2>
+        <p>When you lose someone, the last thing you should have to do is spend weeks calling banks, canceling subscriptions, and mailing death certificates. The CEASE Sweep handles it all — a single, comprehensive sweep that identifies and notifies every institution, subscription, and service tied to your loved one.</p>
+        <ul class="product-features">
+          <li>Banks, credit unions, credit cards — all notified simultaneously</li>
+          <li>Streaming, software, memberships — every subscription found and canceled</li>
+          <li>Mortgage companies, landlords, utilities — housing obligations handled</li>
+          <li>Insurance policies activated, government benefits properly transitioned</li>
+          <li>Real-time dashboard so you always know what's been handled</li>
+        </ul>
+        <a href="#pricing" class="btn-primary">Start a CEASE Sweep →</a>
+      </div>
+      <div class="product-visual reveal reveal-delay-2">
+        <div class="visual-card dashboard-mock">
+          <div class="dash-header">
+            <h4>Estate Status Dashboard</h4>
+            <span class="dash-status">● 14 of 17 Complete</span>
+          </div>
+          <div class="dash-body">
+            <div class="dash-row">
+              <div class="dash-row-left">
+                <div class="dash-icon bank">🏦</div>
+                <div><div class="dash-row-name">Chase Bank — Checking</div><div class="dash-row-type">Financial Account</div></div>
+              </div>
+              <span class="dash-badge badge-hold">Protective Hold</span>
+            </div>
+            <div class="dash-row">
+              <div class="dash-row-left">
+                <div class="dash-icon ins">🛡</div>
+                <div><div class="dash-row-name">State Farm — Life Policy</div><div class="dash-row-type">Insurance</div></div>
+              </div>
+              <span class="dash-badge badge-processing">Claim Initiated</span>
+            </div>
+            <div class="dash-row">
+              <div class="dash-row-left">
+                <div class="dash-icon gov">🏛</div>
+                <div><div class="dash-row-name">Social Security Admin</div><div class="dash-row-type">Government Benefit</div></div>
+              </div>
+              <span class="dash-badge badge-notified">Notified</span>
+            </div>
+            <div class="dash-row">
+              <div class="dash-row-left">
+                <div class="dash-icon sub">📺</div>
+                <div><div class="dash-row-name">Netflix, Spotify, Hulu</div><div class="dash-row-type">Subscriptions</div></div>
+              </div>
+              <span class="dash-badge badge-closed">Canceled</span>
+            </div>
+            <div class="dash-row">
+              <div class="dash-row-left">
+                <div class="dash-icon mort">🏠</div>
+                <div><div class="dash-row-name">Wells Fargo — Mortgage</div><div class="dash-row-type">Housing</div></div>
+              </div>
+              <span class="dash-badge badge-notified">Notified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INSTITUTIONAL / GOVERNMENT ==================== -->
+<section class="product-section alt" id="institutions">
+  <div class="container">
+    <div class="product-layout reversed">
+      <div class="product-text reveal">
+        <span class="section-label">For Institutions & Government</span>
+        <h2>Real-time death verification<br><em>for the systems that need it most.</em></h2>
+        <p>Banks, insurers, government agencies, and benefit administrators lose billions each year because they learn about deaths too late. CEASE delivers certified, real-time death event notifications directly into your existing systems — triggering compliant account actions automatically.</p>
+        <ul class="product-features">
+          <li>API-native integration with existing compliance and risk systems</li>
+          <li>Certified, cryptographically signed notifications with full audit trails</li>
+          <li>Automated account cessation, benefit termination, and policy activation workflows</li>
+          <li>Reduces improper payments, identity fraud, and regulatory exposure</li>
+          <li>Purpose-built for SSA, Section 8, SNAP/EBT, and state benefit programs</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Request Enterprise Demo →</a>
+      </div>
+      <div class="product-visual reveal reveal-delay-2">
+        <div class="visual-card" style="padding:2rem;">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;">
+            <div style="width:10px;height:10px;border-radius:50%;background:var(--sage);"></div>
+            <span style="font-size:0.8rem;font-weight:600;color:var(--sage);letter-spacing:1px;text-transform:uppercase;">Institutional Integration</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div style="background:var(--cream);border-radius:12px;padding:1.2rem;text-align:center;">
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--sage-dark);">99.7%</div>
+              <div style="font-size:0.78rem;color:var(--text-light);">Verification Accuracy</div>
+            </div>
+            <div style="background:var(--cream);border-radius:12px;padding:1.2rem;text-align:center;">
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--sage-dark);">&lt;4 min</div>
+              <div style="font-size:0.78rem;color:var(--text-light);">Avg. Notification Time</div>
+            </div>
+            <div style="background:var(--cream);border-radius:12px;padding:1.2rem;text-align:center;">
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--sage-dark);">AES-256</div>
+              <div style="font-size:0.78rem;color:var(--text-light);">Encryption Standard</div>
+            </div>
+            <div style="background:var(--cream);border-radius:12px;padding:1.2rem;text-align:center;">
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--sage-dark);">SOC 2</div>
+              <div style="font-size:0.78rem;color:var(--text-light);">Type II Compliant</div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;padding:1.2rem;background:rgba(122,139,111,0.06);border-radius:12px;border-left:3px solid var(--sage);">
+            <div style="font-size:0.82rem;font-weight:600;color:var(--charcoal);margin-bottom:0.3rem;">Supports</div>
+            <div style="font-size:0.78rem;color:var(--text-light);line-height:1.6;">REST API &bull; Webhook Events &bull; SFTP Batch &bull; HL7 FHIR &bull; EDI 834/820 &bull; Custom Integrations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FALSE DEATH REVERSAL ==================== -->
+<section class="product-section" id="reversal">
+  <div class="container">
+    <div class="product-layout">
+      <div class="product-text reveal">
+        <span class="section-label">Identity Protection</span>
+        <h2>False Death Detection<br><em>& Reversal</em></h2>
+        <p>Every year, thousands of living Americans are wrongly flagged as deceased in government databases. The consequences are devastating — frozen bank accounts, terminated benefits, destroyed credit, and a bureaucratic nightmare that can take months to resolve.</p>
+        <p>CEASE is the first system to proactively detect these errors and reverse them before they cascade into financial ruin. Our AI continuously monitors the EDRS and SSA Death Master File, cross-references emergency contacts, and initiates immediate takedown requests when a living person is flagged.</p>
+        <ul class="product-features">
+          <li>24/7 autonomous monitoring of federal and state death registries</li>
+          <li>Immediate outreach to verified emergency contacts for confirmation</li>
+          <li>Automated reversal requests to EDRS and SSA within minutes of detection</li>
+          <li>Prevents account freezes, benefit terminations, and credit destruction before they happen</li>
+        </ul>
+        <a href="#pricing" class="btn-primary">Protect Your Identity →</a>
+      </div>
+      <div class="product-visual reveal reveal-delay-2">
+        <div class="visual-card visual-card-dark monitor-card">
+          <div class="monitor-header">
+            <div class="monitor-dot"></div>
+            <span>Live Registry Monitor</span>
+          </div>
+          <div class="monitor-entry">
+            <div class="monitor-entry-header">
+              <span class="monitor-name">J████ M. R████</span>
+              <span class="monitor-flag flag-verified">✓ Verified</span>
+            </div>
+            <div class="monitor-detail">SSA DMF entry confirmed by next of kin · CEASE Sweep offered</div>
+          </div>
+          <div class="monitor-entry" style="border-color:rgba(244,67,54,0.3);">
+            <div class="monitor-entry-header">
+              <span class="monitor-name">S████ L. T████</span>
+              <span class="monitor-flag flag-error">⚠ ERROR DETECTED</span>
+            </div>
+            <div class="monitor-detail">Emergency contact confirms individual is alive · Reversal initiated to SSA & EDRS</div>
+          </div>
+          <div class="monitor-entry">
+            <div class="monitor-entry-header">
+              <span class="monitor-name">M████ A. K████</span>
+              <span class="monitor-flag flag-reversed">↺ Reversed</span>
+            </div>
+            <div class="monitor-detail">False death entry removed in 47 minutes · Accounts protected</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FUNERAL HOME PARTNERS ==================== -->
+<section class="partner-section alt-bg" id="funeral-partners">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label reveal">Funeral Home Partners</span>
+      <h2 class="section-title reveal">Give grieving families something<br>they actually need.</h2>
+      <p class="section-subtitle centered reveal">Partner with CEASE to offer the CEASE Sweep as a value-added service at the point of need. Families trust you during the hardest moment of their lives — help them with what comes next.</p>
+    </div>
+    <div class="partner-grid">
+      <div class="partner-card reveal reveal-delay-1">
+        <div class="partner-card-icon sage-bg">🤝</div>
+        <h3>Embedded at Point of Need</h3>
+        <p>Offer the CEASE Sweep during arrangements — when families are already making critical decisions and need the most help with what follows.</p>
+      </div>
+      <div class="partner-card reveal reveal-delay-2">
+        <div class="partner-card-icon gold-bg">💰</div>
+        <h3>Revenue Share Model</h3>
+        <p>Earn 15–25% commission on every CEASE Sweep purchased through your facility. A meaningful new revenue stream that genuinely helps families.</p>
+      </div>
+      <div class="partner-card reveal reveal-delay-3">
+        <div class="partner-card-icon sage-bg">⭐</div>
+        <h3>Differentiate Your Service</h3>
+        <p>Stand apart from competitors by offering families a modern, comprehensive post-death administration solution that no one else provides.</p>
+      </div>
+    </div>
+    <div class="text-center reveal" style="margin-top:3rem;">
+      <a href="#contact" class="btn-primary">Become a Partner →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INSURANCE PARTNERS ==================== -->
+<section class="partner-section" id="insurance-partners">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label reveal">Insurance Partners</span>
+      <h2 class="section-title reveal">Faster claims. Less fraud.<br>Better outcomes.</h2>
+      <p class="section-subtitle centered reveal">CEASE gives insurance carriers real-time, verified death event signals — accelerating legitimate claims, preventing fraudulent ones, and reducing the operational burden on your teams and policyholders' families.</p>
+    </div>
+    <div class="partner-grid">
+      <div class="partner-card reveal reveal-delay-1">
+        <div class="partner-card-icon gold-bg">⚡</div>
+        <h3>Accelerated Claims Processing</h3>
+        <p>Receive cryptographically verified death notifications the moment they're confirmed — cutting days or weeks off claims initiation and reducing call center volume.</p>
+      </div>
+      <div class="partner-card reveal reveal-delay-2">
+        <div class="partner-card-icon sage-bg">🛡</div>
+        <h3>Fraud Prevention at Scale</h3>
+        <p>CEASE's layered verification eliminates fraudulent death claims before they enter your pipeline. Institutional credential validation, document authentication, and tamper-proof timestamps protect your book.</p>
+      </div>
+      <div class="partner-card reveal reveal-delay-3">
+        <div class="partner-card-icon gold-bg">📋</div>
+        <h3>Compliance & Audit Ready</h3>
+        <p>Every notification comes with a full audit trail — verification source, timestamp, cryptographic signature, and chain of custody. Built for regulatory review from day one.</p>
+      </div>
+    </div>
+    <div class="text-center reveal" style="margin-top:3rem;">
+      <a href="#contact" class="btn-primary">Schedule a Carrier Demo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section class="pricing-section" id="pricing">
+  <div class="container text-center">
+    <span class="section-label reveal">Pricing</span>
+    <h2 class="section-title reveal">Simple, transparent pricing<br>for families and institutions.</h2>
+    <p class="section-subtitle centered reveal">No hidden fees. No long-term contracts for families. Enterprise pricing scaled to your organization's needs.</p>
+    <div class="pricing-grid">
+      <div class="price-card reveal reveal-delay-1">
+        <span class="price-badge">For Families</span>
+        <h3>CEASE Sweep<br>Essentials</h3>
+        <p class="price-desc">Comprehensive account identification and notification for straightforward estates.</p>
+        <div class="price-amount">$299</div>
+        <div class="price-period">One-time fee per estate</div>
+        <ul class="price-features">
+          <li>Full account & subscription discovery</li>
+          <li>Certified notifications to all institutions</li>
+          <li>Real-time estate status dashboard</li>
+          <li>Email & chat support</li>
+          <li>30-day dashboard access</li>
+        </ul>
+        <button class="price-btn price-btn-outline">Get Started</button>
+      </div>
+      <div class="price-card featured reveal reveal-delay-2">
+        <span class="price-badge">Most Popular</span>
+        <h3>CEASE Sweep<br>Complete</h3>
+        <p class="price-desc">Full-service estate notification with dedicated support for complex estates.</p>
+        <div class="price-amount">$599</div>
+        <div class="price-period">One-time fee per estate</div>
+        <ul class="price-features">
+          <li>Everything in Essentials</li>
+          <li>Complex estate support (trusts, multi-state)</li>
+          <li>Dedicated estate coordinator</li>
+          <li>Executor document preparation</li>
+          <li>90-day dashboard access</li>
+          <li>Priority phone support</li>
+        </ul>
+        <button class="price-btn price-btn-primary">Get Started</button>
+      </div>
+      <div class="price-card reveal reveal-delay-3">
+        <span class="price-badge">For Institutions</span>
+        <h3>Enterprise &<br>Government</h3>
+        <p class="price-desc">Real-time death verification infrastructure for banks, insurers, and agencies.</p>
+        <div class="price-amount">Custom</div>
+        <div class="price-period">Annual license + per-event pricing</div>
+        <ul class="price-features">
+          <li>API & webhook integration</li>
+          <li>Certified notification delivery</li>
+          <li>Compliance reporting & audit trails</li>
+          <li>Dedicated account management</li>
+          <li>Custom SLA & volume pricing</li>
+          <li>SOC 2 Type II compliant</li>
+        </ul>
+        <button class="price-btn price-btn-outline">Request a Demo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA BANNER ==================== -->
+<section class="cta-banner" id="contact">
+  <div class="container">
+    <h2 class="reveal">Losing someone changes everything.<br>Let us handle the accounts.</h2>
+    <p class="reveal">Whether you're a family in need, a funeral home looking to serve your clients better, or an institution ready to modernize death notification — CEASE is ready.</p>
+    <div class="reveal" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn-primary">Start a CEASE Sweep</a>
+      <a href="#" class="btn-secondary" style="border-color:rgba(255,255,255,0.3);color:white;">Request Enterprise Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="margin-bottom:0.5rem;">
+          <img src="/mnt/user-data/uploads/7D744868-2368-4298-9244-71D071677697.png" alt="CEASE" style="height:36px;filter:brightness(2);">
+          <span style="color:rgba(255,255,255,0.75);font-size:1.2rem;">CEASE</span>
+        </a>
+        <p>Certified Estate & Account Status Engine. Protecting families, estates, and institutions when it matters most.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="#sweep">CEASE Sweep</a>
+        <a href="#reversal">False Death Reversal</a>
+        <a href="#institutions">Enterprise API</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Partners</h4>
+        <a href="#funeral-partners">Funeral Homes</a>
+        <a href="#insurance-partners">Insurance Carriers</a>
+        <a href="#institutions">Government Agencies</a>
+        <a href="#">Estate Attorneys</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Security</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CEASE, Inc. All rights reserved.</span>
+      <span>Certified Estate & Account Status Engine</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll behavior
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Scroll reveal animation
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -60px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
